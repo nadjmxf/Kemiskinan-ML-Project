@@ -38,8 +38,10 @@ h3 {font-size:1.15rem!important;letter-spacing:-.02em!important;color:var(--ink)
 .brand-mark {display:grid;place-items:center;width:34px;height:34px;border-radius:11px;
     background:var(--ink);color:#fff;font-size:1.1rem;font-weight:700;}
 .sidebar-brand strong {display:block;color:var(--ink);font-size:.82rem;letter-spacing:.045em;}
-.sidebar-brand small,.sidebar-section-label {display:block;color:#343438;font-size:.78rem;
-    letter-spacing:.07em;font-weight:700;margin-top:.18rem;}
+.sidebar-brand small {display:block;color:#505057;font-size:.74rem;letter-spacing:.05em;
+    font-weight:700;margin-top:.18rem;}
+.sidebar-section-label {display:block;color:var(--ink);font-size:.85rem;
+    letter-spacing:.04em;font-weight:700;margin-top:.18rem;}
 .sidebar-section-label {margin:0 0 .55rem .65rem;}
 [data-testid="stSidebar"] [role="radiogroup"] label {border-radius:9px;padding:.2rem .55rem;}
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#f0f0f2;}

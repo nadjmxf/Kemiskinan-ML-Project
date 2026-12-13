@@ -1,0 +1,100 @@
+{
+  "ambang_poverty_rate": 10.79,
+  "kelompok_utama": "B tanpa flag",
+  "fitur_tanpa_flag": [
+    "rasio_penganggur_t1",
+    "rasio_setengah_penganggur_t1",
+    "log_angkatan_kerja_t1",
+    "log_ACC_FB_t1",
+    "pangsa_ACC_FB_t1",
+    "log_BUSS_t1",
+    "pangsa_BUSS_t1",
+    "log_EDUS_t1",
+    "pangsa_EDUS_t1",
+    "log_ELEC_GAS_t1",
+    "pangsa_ELEC_GAS_t1",
+    "log_FINS_t1",
+    "pangsa_FINS_t1",
+    "log_PADM_DEF_t1",
+    "pangsa_PADM_DEF_t1",
+    "log_REST_t1",
+    "pangsa_REST_t1",
+    "log_TRAN_STOR_t1",
+    "pangsa_TRAN_STOR_t1",
+    "log_TRD_berlaku_t1",
+    "log_pdrb_per_pekerja_t1",
+    "Is_Kota"
+  ],
+  "fitur_dengan_flag": [
+    "rasio_penganggur_t1",
+    "rasio_setengah_penganggur_t1",
+    "log_angkatan_kerja_t1",
+    "log_ACC_FB_t1",
+    "pangsa_ACC_FB_t1",
+    "log_BUSS_t1",
+    "pangsa_BUSS_t1",
+    "log_EDUS_t1",
+    "pangsa_EDUS_t1",
+    "log_ELEC_GAS_t1",
+    "pangsa_ELEC_GAS_t1",
+    "log_FINS_t1",
+    "pangsa_FINS_t1",
+    "log_PADM_DEF_t1",
+    "pangsa_PADM_DEF_t1",
+    "log_REST_t1",
+    "pangsa_REST_t1",
+    "log_TRAN_STOR_t1",
+    "pangsa_TRAN_STOR_t1",
+    "log_TRD_berlaku_t1",
+    "log_pdrb_per_pekerja_t1",
+    "flag_sektor_kosong_t1",
+    "Is_Kota"
+  ],
+  "tahun_split": {
+    "latih": [
+      2016,
+      2018
+    ],
+    "validasi": [
+      2019
+    ],
+    "uji": [
+      2020
+    ]
+  },
+  "jumlah": {
+    "latih": {
+      "baris": 1025,
+      "kelas1": 512
+    },
+    "validasi": {
+      "baris": 513,
+      "kelas1": 231
+    },
+    "uji": {
+      "baris": 514,
+      "kelas1": 239
+    }
+  },
+  "n_baris": 2052,
+  "n_daerah": 514,
+  "periode_data": "2015-2020",
+  "indikator_total": 28,
+  "indikator_kosong": 10,
+  "indikator_sumber_fitur": 13,
+  "seed": 42,
+  "versi_sklearn": "1.6.1",
+  "konfigurasi_utama": {
+    "Logistic Regression": {
+      "C": 0.1
+    },
+    "Decision Tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 10
+    },
+    "Random Forest": {
+      "max_depth": 10,
+      "min_samples_leaf": 10
+    }
+  }
+}

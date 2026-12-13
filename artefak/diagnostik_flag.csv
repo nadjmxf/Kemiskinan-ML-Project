@@ -1,0 +1,7 @@
+model,skenario,konfigurasi,f1_k1_cv,recall_k1_cv,f1_k1_valid,recall_k1_valid,accuracy_valid
+Logistic Regression,tanpa flag,{'C': 0.1},0.722,0.744,0.720,0.723,0.747
+Logistic Regression,dengan flag,{'C': 0.1},0.720,0.740,0.711,0.710,0.741
+Decision Tree,tanpa flag,"{'max_depth': 3, 'min_samples_leaf': 10}",0.709,0.662,0.710,0.662,0.756
+Decision Tree,dengan flag,"{'max_depth': 3, 'min_samples_leaf': 10}",0.709,0.662,0.710,0.662,0.756
+Random Forest,tanpa flag,"{'max_depth': 10, 'min_samples_leaf': 10}",0.760,0.766,0.839,0.848,0.854
+Random Forest,dengan flag,"{'max_depth': 10, 'min_samples_leaf': 10}",0.751,0.748,0.844,0.853,0.858

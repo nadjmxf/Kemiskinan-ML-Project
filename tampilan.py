@@ -9,16 +9,16 @@ import streamlit as st
 from utils import (NAMA_MODEL, SEKTOR, SEKTOR_BOLEH_KOSONG, bentuk_fitur, di_luar_rentang,
                    fmt, model_terpilih, muat_model, validasi_masukan)
 
-NAVY, BIRU, BIRU_MUDA = "#1D1D1F", "#0071E3", "#86B9F5"
+NAVY, BIRU, BIRU_MUDA = "#1D1D1F", "#005BB5", "#86B9F5"
 PALET = [NAVY, BIRU, BIRU_MUDA, "#A1A1A6"]
 METRIK = {"accuracy": "Accuracy", "precision_k1": "Precision kelas 1",
           "recall_k1": "Recall kelas 1", "f1_k1": "F1-score kelas 1 (metrik utama)"}
 
 CSS = """
 <style>
-:root {--ink:#1d1d1f;--muted:#6e6e73;--blue:#0071e3;--line:#e5e5ea;--canvas:#f5f5f7;}
+:root {--ink:#1d1d1f;--body:#38383d;--muted:#505057;--blue:#005bb5;--line:#e1e1e6;--canvas:#f5f5f7;}
 html, body, [class*="css"] {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
-.stApp {background:var(--canvas);color:var(--ink);}
+.stApp {background:var(--canvas);color:var(--body);}
 [data-testid="stHeader"] {background:rgba(245,245,247,.82);}
 [data-testid="stMainBlockContainer"] {max-width:1320px;padding-top:3rem;padding-bottom:5rem;}
 [data-testid="stToolbar"] {right:1rem;}
@@ -27,27 +27,31 @@ h1 {font-size:clamp(2rem,4vw,3.35rem)!important;letter-spacing:-.055em!important
 h2 {font-size:1.55rem!important;letter-spacing:-.035em!important;color:var(--ink)!important;
     font-weight:650!important;margin-top:2rem!important;}
 h3 {font-size:1.15rem!important;letter-spacing:-.02em!important;color:var(--ink)!important;font-weight:620!important;}
-[data-testid="stCaptionContainer"], .stMarkdown p {color:var(--muted);}
+[data-testid="stCaptionContainer"] {opacity:1!important;color:var(--muted)!important;}
+[data-testid="stCaptionContainer"] p, .stMarkdown p {color:var(--body)!important;}
+[data-testid="stCaptionContainer"] p {color:var(--muted)!important;}
+[data-testid="stAlert"] p {color:var(--body)!important;}
+[data-testid="stAppViewContainer"] input::placeholder {color:#55555b;opacity:1;}
 [data-testid="stSidebar"] {background:#fbfbfd;border-right:1px solid var(--line);}
 [data-testid="stSidebar"] > div:first-child {padding:1.5rem 1rem;}
 .sidebar-brand {display:flex;align-items:center;gap:.7rem;padding:.4rem .45rem 1.8rem;}
 .brand-mark {display:grid;place-items:center;width:34px;height:34px;border-radius:11px;
     background:var(--ink);color:#fff;font-size:1.1rem;font-weight:700;}
 .sidebar-brand strong {display:block;color:var(--ink);font-size:.82rem;letter-spacing:.045em;}
-.sidebar-brand small,.sidebar-section-label {display:block;color:#86868b;font-size:.64rem;
-    letter-spacing:.12em;font-weight:650;margin-top:.18rem;}
+.sidebar-brand small,.sidebar-section-label {display:block;color:#343438;font-size:.78rem;
+    letter-spacing:.07em;font-weight:700;margin-top:.18rem;}
 .sidebar-section-label {margin:0 0 .55rem .65rem;}
 [data-testid="stSidebar"] [role="radiogroup"] label {border-radius:9px;padding:.2rem .55rem;}
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#f0f0f2;}
-[data-testid="stSidebar"] [role="radiogroup"] label p {font-size:.9rem;color:#424245;}
+[data-testid="stSidebar"] [role="radiogroup"] label p {font-size:.9rem;color:#343438;}
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background:#e8f2ff;}
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {color:var(--blue);font-weight:600;}
 .kpi {background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.25rem;
       box-shadow:0 2px 8px rgba(0,0,0,.025);height:100%;transition:transform .18s ease,box-shadow .18s ease;}
 .kpi:hover {transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
-.kpi .label {font-size:.72rem;color:var(--muted);letter-spacing:.035em;}
+.kpi .label {font-size:.72rem;color:#505057;letter-spacing:.035em;}
 .kpi .nilai {font-size:1.8rem;font-weight:650;letter-spacing:-.045em;color:var(--ink);line-height:1.3;}
-.kpi .ket {font-size:.78rem;color:#86868b;margin-top:.25rem;}
+.kpi .ket {font-size:.78rem;color:#505057;margin-top:.25rem;}
 .badge {display:inline-block;background:#e8f2ff;color:var(--blue);border-radius:999px;
     padding:.25rem .65rem;font-size:.73rem;font-weight:600;white-space:nowrap;}
 .hasil {border-radius:16px;padding:1.35rem 1.6rem;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08);}
@@ -55,13 +59,14 @@ h3 {font-size:1.15rem!important;letter-spacing:-.02em!important;color:var(--ink)
 [data-testid="stPlotlyChart"],[data-testid="stDataFrame"],[data-testid="stTable"] {
     border-radius:14px;overflow:hidden;}
 [data-testid="stDataFrame"] {border:1px solid var(--line);background:#fff;}
-[data-testid="stTabs"] button {font-weight:550;}
-[data-testid="stTabs"] button[aria-selected="true"] {color:var(--blue);}
+[data-testid="stTab"] {color:var(--body)!important;opacity:1!important;font-weight:550;}
+[data-testid="stTab"][aria-selected="true"] {color:var(--blue)!important;}
+[data-testid="stTab"] p {color:inherit!important;opacity:1!important;}
 [data-testid="stTextInput"] input,[data-testid="stNumberInput"] input,
 [data-testid="stSelectbox"] [role="combobox"] {border-radius:10px;}
 .stButton > button[kind="primary"] {border-radius:999px;background:var(--blue);border:0;
     padding:.55rem 1.5rem;font-weight:600;transition:background .15s ease,transform .15s ease;}
-.stButton > button[kind="primary"]:hover {background:#0077ed;transform:translateY(-1px);}
+.stButton > button[kind="primary"]:hover {background:#004f9e;transform:translateY(-1px);}
 [data-testid="stExpander"] {border:1px solid var(--line);border-radius:12px;background:#fff;}
 hr {border-color:var(--line)!important;}
 @media (max-width:760px) {
@@ -318,7 +323,7 @@ def halaman_prediksi(d: dict) -> None:
         pipa = modelmap[model_dipakai]
         kelas = int(pipa.predict(fitur)[0])
         p1 = float(pipa.predict_proba(fitur)[0][list(pipa.classes_).index(1)])
-        warna = "#B42318" if kelas == 1 else "#1F6FEB"
+        warna = "#B42318" if kelas == 1 else "#005BB5"
         teks = "Kerentanan relatif tinggi (kelas 1)" if kelas == 1 else "Kerentanan relatif rendah (kelas 0)"
         st.markdown(f'<div class="hasil" style="background:{warna}"><h3>{teks}</h3>'
                     f'<div>Model: {model_dipakai} | Probabilitas kelas 1: {fmt(100 * p1, 1)}%</div></div>', unsafe_allow_html=True)
